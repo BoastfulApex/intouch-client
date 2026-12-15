@@ -13,6 +13,7 @@ const Callback = () => {
     const [name, setName] = useState("");
     const [type, setType] = useState("");
     const [comment, setComment] = useState("");
+    const [promoCode, setPromoCode] = useState("");
     const [phoneNumber, setPhoneNumber] = useState("")
     const [error, setError] = useState("")
 
@@ -32,6 +33,7 @@ const Callback = () => {
         setName("")
         setType("")
         setComment("")
+        setPromoCode("")
         setPhoneNumber("")
         setError("")
     }, [popup.value])
@@ -55,6 +57,7 @@ const Callback = () => {
 Имя: ${name}
 Телефон: ${cleanedPhone}
 Тип бизнеса: ${type}
+Промокод: ${promoCode.trim() || "—"}
 Комментарии: ${comment}`
 
         try {
@@ -109,6 +112,10 @@ const Callback = () => {
                 <input className="order__input" type="text" placeholder="Тип бизнеса" name="btype" required
                     value={type}
                     onChange={(e) => {setType(e.target.value)}}
+                />
+                <input className="order__input" type="text" placeholder="Промокод (если есть)" name="promo" maxLength={32} autoComplete="off"
+                    value={promoCode}
+                    onChange={(e) => {setPromoCode(e.target.value.toUpperCase())}}
                 />
                 <textarea className="order__input textarea" placeholder="Коментарии" name="comments" onChange={(e) => setComment(e.target.value)} value={comment}></textarea>
                 <div className="contact__form-check">

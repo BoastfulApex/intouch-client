@@ -13,6 +13,7 @@ const Contacts = () => {
     const [name, setName] = useState("");
     const [type, setType] = useState("");
     const [comment, setComment] = useState("");
+    const [promoCode, setPromoCode] = useState("");
     const [phoneNumber, setPhoneNumber] = useState("")
     const [error, setError] = useState("")
     
@@ -46,6 +47,7 @@ const Contacts = () => {
 Имя: ${name}
 Телефон: ${cleanedPhone}
 Тип бизнеса: ${type}
+Промокод: ${promoCode.trim() || "—"}
 Комментарии: ${comment}`
 
         try {
@@ -75,6 +77,7 @@ const Contacts = () => {
             setName("")
             setType("")
             setComment("")
+            setPromoCode("")
             setPhoneNumber("")
         }
     }
@@ -111,6 +114,13 @@ const Contacts = () => {
                         <input type="text" placeholder="Тип бизнеса" name="btype" required
                             value={type}
                             onChange={(e) => {setType(e.target.value)}}
+                        />
+                    </div>
+                    <div className="contact__form-label">
+                        <label>Промокод </label>
+                        <input type="text" placeholder="Промокод (если есть)" name="promo" maxLength={32} autoComplete="off"
+                            value={promoCode}
+                            onChange={(e) => {setPromoCode(e.target.value.toUpperCase())}}
                         />
                     </div>
                     <div className="contact__form-check">
