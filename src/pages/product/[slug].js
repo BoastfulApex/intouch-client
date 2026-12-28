@@ -16,7 +16,7 @@ import { Thumbs, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/thumbs";
 import "swiper/css/navigation"; 
-import { setPopup } from '@/store/slices/popupSlice';
+import { openOrder } from '@/store/slices/popupSlice';
 import { useDispatch } from 'react-redux';
 
 export default function ProductPage({product}) {
@@ -154,7 +154,7 @@ export default function ProductPage({product}) {
                         <div className={styles.flb}></div>
                         <div className={styles.action}>
                             <p className={styles.price}>от {product.Price}$</p>
-                            <button className={`btn pop ${styles.btn}`} onClick={() => {dispatch(setPopup("order"))}}>Заказать</button>
+                            <button className={`btn pop ${styles.btn}`} onClick={() => {dispatch(openOrder(product.Title))}}>Заказать</button>
                         </div>
                     </div>
                 </div>

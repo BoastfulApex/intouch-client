@@ -4,18 +4,11 @@ import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import Cleave from "cleave.js/react";
-import { useRouter } from 'next/router';
 
 const Order = () => {
     const dispatch = useDispatch();
-    const router = useRouter();
-    const { slug } = router.query;
-    
     const popup = useSelector(state => state.popup);
     const loading = useSelector(state => state.loading);
-    const product = useSelector(state =>
-        state.products?.value?.find(item => item.Slug === slug)
-    );
 
     const [name, setName] = useState("");
     const [type, setType] = useState("");
@@ -62,7 +55,7 @@ const Order = () => {
             const response = await fetch("/api/order", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ kind: "order", product: product?.Title, name, phone: cleanedPhone, type, promo: promoCode, comment }),
+                body: JSON.stringify({ kind: "order", product: popup.product, name, phone: cleanedPhone, type, promo: promoCode, comment }),
             });
 
             if (response.ok) {
