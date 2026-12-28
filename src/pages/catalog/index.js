@@ -54,7 +54,7 @@ export default function CatalogPage({ products }) {
 
 export async function getServerSideProps(context) {
     const productsRes = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_URL}/api/products/?populate=*`
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/api/products/?populate=*&pagination[pageSize]=100`
     );
     
     const productsJson = await productsRes.json();

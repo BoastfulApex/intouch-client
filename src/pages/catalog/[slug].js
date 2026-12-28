@@ -59,7 +59,7 @@ export async function getServerSideProps(context) {
     }
 
     const productsRes = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_URL}/api/products?filters[Category][id][$eq]=${category[0].id}&populate=*`
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/api/products?filters[Category][id][$eq]=${category[0].id}&populate=*&pagination[pageSize]=100`
     );
     
     const productsJson = await productsRes.json();

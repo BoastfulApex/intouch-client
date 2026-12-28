@@ -61,7 +61,7 @@ const Header = () => {
 
     const fetchProducts = async () => {
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/products/?populate=*`)
+            const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/products/?populate=*&pagination[pageSize]=100`)
             if (!res.ok) return
             const json = await res.json()
             const data = json.data

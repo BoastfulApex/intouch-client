@@ -28,7 +28,7 @@ export async function getServerSideProps({ res }) {
 
     try {
         const [productsRes, categoriesRes] = await Promise.all([
-            fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/products`),
+            fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/products?pagination[pageSize]=100`),
             fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/categories`),
         ]);
         products = (await productsRes.json()).data || [];

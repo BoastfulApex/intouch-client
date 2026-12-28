@@ -58,30 +58,12 @@ const Order = () => {
         dispatch(setLoading(true))
 
         const cleanedPhone = "+998" + phoneNumber.replace(/[^\d]/g, "");
-        const message = `💬 Новый заказ:
-Товар: ${product?.Title || "Неизвестный товар"}
-
-Данные клиента:
-Имя: ${name}
-Телефон: ${cleanedPhone}
-Тип бизнеса: ${type}
-Промокод: ${promoCode.trim() || "—"}
-Комментарии: ${comment}`
-
         try {
-            const response = await fetch(
-                `https://api.telegram.org/bot${process.env.NEXT_PUBLIC_BOT_TOKEN}/sendMessage`,
-                {
+            const response = await fetch("/api/order", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    chat_id: process.env.NEXT_PUBLIC_BOT_CHAT_ID,
-                    text: message,
-                }),
-                }
-            );
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ kind: "order", product: product?.Title, name, phone: cleanedPhone, type, promo: promoCode, comment }),
+            });
 
             if (response.ok) {
                 dispatch(setPopup("thanks"));
